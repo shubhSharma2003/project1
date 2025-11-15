@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenLeaf — Shubh Sharma</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">GreenLeaf</div>
+    <nav class="top-nav">
+      <a href="products.html">Products</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="landing">
+    <div class="landing-inner">
+      <h1>GreenLeaf</h1>
+      <p class="company">
+        GreenLeaf is a small online nursery selling hand-picked houseplants 
+        to brighten your home and improve air quality.
+      </p>
+      <button class="btn" onclick="location.href='products.html'">Get Started</button>
+    </div>
+  </main>
+
+  <footer class="footer">Created by Shubh Sharma</footer>
+
+  <script src="js/store.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.getElementById('cart-count').textContent = store.getState().totalItems;
+      store.subscribe(()=>{
+        document.getElementById('cart-count').textContent = store.getState().totalItems;
+      });
+    });
+  </script>
+
+</body>
+</html>

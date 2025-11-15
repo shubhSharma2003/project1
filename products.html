@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products — GreenLeaf</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="logo">GreenLeaf</div>
+    <nav class="top-nav">
+      <a href="index.html">Home</a>
+      <a href="cart.html" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <h1>Houseplants</h1>
+
+    <div class="categories">
+      <button class="cat-btn active" data-cat="all">All</button>
+      <button class="cat-btn" data-cat="air">Air Purifiers</button>
+      <button class="cat-btn" data-cat="low">Low Light</button>
+      <button class="cat-btn" data-cat="succ">Succulents</button>
+    </div>
+
+    <div id="product-grid" class="product-grid"></div>
+
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    const PLANTS = [
+      {id: 'p1', name: 'Spider Plant', price: 199, category:'air', img:'images/spider.png'},
+      {id: 'p2', name: 'Snake Plant', price: 299, category:'low', img:'images/snake.png'},
+      {id: 'p3', name: 'Aloe Vera', price: 149, category:'succ', img:'images/aloe.png'},
+      {id: 'p4', name: 'Peace Lily', price: 349, category:'air', img:'images/peace.png'},
+      {id: 'p5', name: 'ZZ Plant', price: 279, category:'low', img:'images/zz.png'},
+      {id: 'p6', name: 'Echeveria', price: 129, category:'succ', img:'images/eche.png'}
+    ];
+
+    document.addEventListener('DOMContentLoaded',()=>{
+
+      renderProductGrid(PLANTS);
+
+      document.querySelectorAll('.cat-btn').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+
+          document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const cat = btn.getAttribute('data-cat');
+
+          renderProductGrid(
+            PLANTS.filter(p=> cat==='all' ? true : p.category===cat)
+          );
+
+        });
+      });
+
+    });
+  </script>
+
+</body>
+</html>
+    
